@@ -5,7 +5,7 @@ Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/h3ronpy-feedsto
 
 Home: https://github.com/nmandery/h3ronpy
 
-Package license: [MIT](https://github.com/nmandery/h3ronpy/blob/main/h3ronpy/LICENSE.txt)
+Package license: MIT
 
 Summary: Data science toolkit for the H3 geospatial grid.
 
