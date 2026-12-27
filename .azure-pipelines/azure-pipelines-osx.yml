@@ -8,8 +8,8 @@ jobs:
     vmImage: $(vm_image)
   strategy:
     matrix:
-      osx_64_is_python_mintruepython3.11.____cpython:
-        CONFIG: osx_64_is_python_mintruepython3.11.____cpython
+      osx_64_is_python_mintrue:
+        CONFIG: osx_64_is_python_mintrue
         UPLOAD_PACKAGES: 'True'
         build_workspace_dir: /opt/conda-bld
         free_disk_space: skip
