@@ -1,0 +1,83 @@
+schema_version: 1
+
+context:
+  version: "0.23.0"
+  python_min: "3.12"
+
+package:
+  name: h3ronpy
+  version: ${{ version }}
+
+source:
+  url: https://github.com/nmandery/h3ronpy/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 75f40623fcb2a7513baf4b90732a67378fc8e05314ca53d5e4cfdca777811d3d
+
+build:
+  skip:
+    - is_abi3 and not is_python_min
+  script:
+    - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
+    - ${{ PYTHON }} -m pip install ./h3ronpy -vv
+  python:
+    version_independent: ${{ is_abi3 }}
+  number: 0
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - cross-python_${{ target_platform }}
+        - maturin >=1.7.0,<2.0
+        - python
+    - cargo-bundle-licenses
+    - ${{ stdlib("c") }}
+    - ${{ compiler("c") }}
+    - ${{ compiler("rust") }}
+  host:
+    - if: is_abi3
+      then: python-abi3
+    - python
+    - maturin >=1.7.0,<2.0
+    - pip
+  run:
+    - python
+    - arro3-core >=0.4
+    - numpy >=2.0
+  run_constraints:
+    - geopandas >=1
+    - pyarrow >=15
+    - polars >=1
+
+tests:
+  - python:
+      python_version:
+        - if: is_abi3
+          then: ${{ python_min }}.*
+        - "*"
+      imports:
+        - h3ronpy
+      pip_check: true
+  - if: is_abi3
+    then:
+      requirements:
+        run:
+          - abi3audit
+      script:
+        - if: unix
+          then: abi3audit $SP_DIR/h3ronpy.abi3.so -s -v --assume-minimum-abi3 ${{ python_min }}
+          else: abi3audit %SP_DIR%/h3ronpy.pyd -s -v --assume-minimum-abi3 ${{ python_min }}
+
+about:
+  homepage: https://github.com/nmandery/h3ronpy
+  summary: Data science toolkit for the H3 geospatial grid.
+  license: MIT
+  license_file:
+    - THIRDPARTY.yml
+    - LICENSE.txt
+  documentation: https://h3ronpy.readthedocs.io/en/latest
+  repository: https://github.com/nmandery/h3ronpy
+
+extra:
+  recipe-maintainers:
+    - kylebarron
+    - keewis
