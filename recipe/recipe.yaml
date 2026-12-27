@@ -64,8 +64,8 @@ tests:
           - abi3audit
       script:
         - if: unix
-          then: abi3audit $SP_DIR/h3ronpy.abi3.so -s -v --assume-minimum-abi3 ${{ python_min }}
-          else: abi3audit %SP_DIR%/h3ronpy.pyd -s -v --assume-minimum-abi3 ${{ python_min }}
+          then: abi3audit $SP_DIR/h3ronpy/h3ronpyrs.abi3.so -s -v --assume-minimum-abi3 ${{ python_min }}
+          else: abi3audit %SP_DIR%/h3ronpy/h3ronpyrs.pyd -s -v --assume-minimum-abi3 ${{ python_min }}
 
 about:
   homepage: https://github.com/nmandery/h3ronpy
