@@ -14,6 +14,8 @@ build:
     - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
     - {{ PYTHON }} -m pip install ./h3ronpy -vv
   number: 0
+  skip: True                         # [is_abi3 and not is_python_min]
+  python_version_independent: true   # [is_abi3]
 
 requirements:
   build:
