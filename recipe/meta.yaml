@@ -27,6 +27,7 @@ requirements:
     - {{ compiler("c") }}
     - {{ compiler("rust") }}
   host:
+    - python-abi3                    # [is_abi3]
     - python
     - maturin >=1.7.0,<2.0
     - pip
