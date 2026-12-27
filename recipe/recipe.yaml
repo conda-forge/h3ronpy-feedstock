@@ -28,7 +28,7 @@ requirements:
       then:
         - cross-python_${{ target_platform }}
         - maturin >=1.7.0,<2.0
-        - python
+        - python ${{ python_min }}.*
     - cargo-bundle-licenses
     - ${{ stdlib("c") }}
     - ${{ compiler("c") }}
@@ -36,11 +36,11 @@ requirements:
   host:
     - if: is_abi3
       then: python-abi3
-    - python
+    - python ${{ python_min }}.*
     - maturin >=1.7.0,<2.0
     - pip
   run:
-    - python
+    - python >=${{ python_min }}
     - arro3-core >=0.4
     - numpy >=2.0
   run_constraints:
